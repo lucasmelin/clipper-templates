@@ -1,12 +1,12 @@
 {
   "schemaVersion": "0.1.0",
-  "name": "IMDB show",
+  "name": "IMDB TV Series",
   "behavior": "append-specific",
-  "noteContentFormat": "# {{selector:.hero__primary-text}}\n\n## Plot\n\n{{schema:description}}\n\n## Seasons Watched\n\n- [ ] Season 1\n- [ ] Season 2\n- [ ] Season 3\n\n## Notes\n\n",
+  "noteContentFormat": "# {{schema:@TVSeries:name}}\n\n## Plot\n\n{{schema:description}}\n\n## Seasons Watched\n\n- [ ] Season 1\n- [ ] Season 2\n- [ ] Season 3\n\n## Notes\n\n",
   "properties": [
     {
       "name": "categories",
-      "value": "[[Shows]]",
+      "value": "[[TV Series]]",
       "type": "multitext"
     },
     {
@@ -25,19 +25,24 @@
       "type": "text"
     },
     {
-      "name": "creators",
+      "name": "creator",
       "value": "{{selector:[data-testid=\\\"title-pc-principal-credit\\\"]:nth-child(1) div a|unique|wikilink|join}}",
       "type": "multitext"
     },
     {
-      "name": "cast",
+      "name": "actor",
       "value": "{{selector:[data-testid=\\\"title-pc-principal-credit\\\"]:nth-child(2) div a|unique|wikilink|join}}",
       "type": "multitext"
     },
     {
-      "name": "year",
+      "name": "startDate",
       "value": "{{schema:datePublished|split:\\\\\\\\\"-\\\\\\\\\"|slice:0,1}}",
-      "type": "number"
+      "type": "text"
+    },
+    {
+      "name": "endDate",
+      "value": "",
+      "type": "text"
     },
     {
       "name": "rating",
@@ -50,34 +55,29 @@
       "type": "number"
     },
     {
+      "name": "last",
+      "value": "",
+      "type": "date"
+    },
+    {
       "name": "created",
       "value": "{{date}}",
       "type": "date"
     },
     {
       "name": "tags",
-      "value": "shows, reviews, to-watch",
+      "value": "tv-series, reviews, to-watch",
       "type": "multitext"
     },
     {
-      "name": "plot",
+      "name": "description",
       "value": "{{selector:span[data-testid=\\\"plot-xl\\\"]}}",
       "type": "text"
     },
     {
-      "name": "seasons",
-      "value": "{{selector:label[for=\\\"browse-episodes-season\\\"]}}",
-      "type": "text"
-    },
-    {
-      "name": "finale",
-      "value": "true",
-      "type": "checkbox"
-    },
-    {
-      "name": "runtime",
-      "value": "{{meta:property:og:description|split:\\\" | \\\"|first}}",
-      "type": "text"
+      "name": "numberOfSeasons",
+      "value": "{{selector:label[for=\\\"browse-episodes-season\\\"]|split:\\\" \\\"|slice:0,1}}",
+      "type": "number"
     },
     {
       "name": "contentRating",
@@ -85,15 +85,14 @@
       "type": "text"
     },
     {
-      "name": "title",
-      "value": "{{selector:.hero__primary-text}}",
+      "name": "name",
+      "value": "{{schema:@TVSeries:name}}",
       "type": "text"
     }
   ],
   "triggers": [
-    "schema:@TVShow",
-    "/^https:\\/\\/www\\.imdb\\.com\\/title\\/tt\\d+\\/?\\S*$/"
+    "schema:@TVSeries"
   ],
-  "noteNameFormat": "{{selector:.hero__primary-text|replace:\":\":\" -\"}}",
+  "noteNameFormat": "{{schema:@TVSeries:name|safe_name}}",
   "path": "04 - Resources/Media"
 }

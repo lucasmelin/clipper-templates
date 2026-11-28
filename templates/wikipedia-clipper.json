@@ -40,7 +40,9 @@
       "type": "multitext"
     }
   ],
-  "triggers": ["/^https:\\/\\/[a-z-.]+\\.wikipedia\\.org\\/wiki\\/.*$/"],
+  "triggers": [
+    "/^https:\\/\\/[a-z-.]+\\.wikipedia\\.org\\/wiki\\/.*$/"
+  ],
   "noteNameFormat": "{{title|split:\" - Wikipedia\"|first}}",
   "path": "04 - Resources/Clippings"
 }

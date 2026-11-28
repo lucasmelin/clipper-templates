@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "name": "Goodreads",
   "behavior": "create",
-  "noteContentFormat": "# {{selector:.BookPageTitleSection__title h1}}\n\n{{selector:.BookPageMetadataSection__description}}",
+  "noteContentFormat": "# {{selector:.BookPageTitleSection__title h1}}\n\n{{selector:.BookPageMetadataSection__description|replace:(\"Show more\":\"\")}}",
   "properties": [
     {
       "name": "categories",
@@ -71,7 +71,8 @@
     }
   ],
   "triggers": [
-    "/^https:\\/\\/www\\.goodreads\\.com\\/book\\/show\\/\\d*\\S*$/"
+    "/^https:\\/\\/www\\.goodreads\\.com\\/book\\/show\\/\\d*\\S*$/",
+    "/^https:\\/\\/www\\.goodreads\\.com\\/en\\/book\\/show\\/\\d*\\S*$/"
   ],
   "noteNameFormat": "{{selector:.BookPageTitleSection__title h1|replace:\":\":\" -\"}}",
   "path": "04 - Resources/Media"

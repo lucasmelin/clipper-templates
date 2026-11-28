@@ -2,6 +2,8 @@
   "schemaVersion": "0.1.0",
   "name": "Google Maps",
   "behavior": "create",
+  "noteNameFormat": "{{selector:div[role=\"main\"]?aria-label}}",
+  "path": "04 - Resources/Clippings",
   "noteContentFormat": "# {{selector:div[role=\"main\"]?aria-label}}",
   "properties": [
     {
@@ -65,7 +67,7 @@
       "type": "text"
     }
   ],
-  "triggers": ["https://www.google.com/maps/place/"],
-  "noteNameFormat": "{{selector:div[role=\"main\"]?aria-label}}",
-  "path": "04 - Resources/Clippings"
+  "triggers": [
+    "https://www.google.com/maps/place/"
+  ]
 }

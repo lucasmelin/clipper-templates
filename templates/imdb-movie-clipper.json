@@ -86,8 +86,7 @@
     }
   ],
   "triggers": [
-    "schema:@Movie",
-    "/^https:\\/\\/www\\.imdb\\.com\\/title\\/tt\\d+\\/?\\S*$/"
+    "schema:@Movie"
   ],
   "noteNameFormat": "{{schema:@Movie:name|replace:\":\":\" -\"}} ({{schema:datePublished|split:\\\\\\\"-\\\\\\\"|slice:0,1|date:\"YYYY\"}})",
   "path": "04 - Resources/Media"

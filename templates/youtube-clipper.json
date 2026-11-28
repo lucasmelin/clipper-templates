@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "name": "YouTube",
   "behavior": "append-specific",
-  "noteContentFormat": "# {{schema:author}} - {{schema:name}} \n\n{{selectorHtml:.ytd-transcript-segment-list-renderer .segment-text|replace:\"&nbsp;\":\" \"|join:\" \"|markdown}}",
+  "noteContentFormat": "# {{schema:author}} - {{schema:name}}\n\n{{transcript|replace:\"/[*][*][^*]+[*][*]\\s*·\\s*/g\":\"\\n\"}}",
   "properties": [
     {
       "name": "title",
@@ -45,7 +45,9 @@
       "type": "multitext"
     }
   ],
-  "triggers": ["https://www.youtube.com/watch?v="],
+  "triggers": [
+    "https://www.youtube.com/watch?v="
+  ],
   "noteNameFormat": "{{schema:author}} - {{schema:name}}",
   "path": "04 - Resources/Clippings"
 }

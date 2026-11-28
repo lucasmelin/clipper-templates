@@ -55,7 +55,9 @@
       "type": "multitext"
     }
   ],
-  "triggers": ["schema:@Recipe"],
+  "triggers": [
+    "schema:@Recipe"
+  ],
   "noteNameFormat": "{{title}}",
   "path": "04 - Resources/Recipes"
 }
