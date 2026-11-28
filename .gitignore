@@ -1,0 +1,12 @@
+# Direnv files
+.direnv
+/direnv
+
+# Nix build files
+result
+
+# macOS thumbnails
+.DS_Store
+
+# Obsidian Web Clipper bulk export file
+obsidian-web-clipper-settings.json
